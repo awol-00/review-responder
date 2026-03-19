@@ -1,0 +1,35 @@
+<div class="page">
+  <div class="card wide">
+    <% if @review.posted? %>
+      <div class="check-icon">✓</div>
+      <h1 style="text-align:center;">Already posted</h1>
+      <p class="body-text" style="text-align:center;">This response was already posted to Google.</p>
+    <% else %>
+      <p class="edit-eyebrow">Edit your response</p>
+
+      <div class="reviewer-row">
+        <span class="reviewer-name"><%= @review.reviewer_name %></span>
+        <span class="stars"><%= @review.star_display %></span>
+      </div>
+
+      <% if @review.review_text.present? %>
+        <p class="review-quote">"<%= @review.review_text %>"</p>
+      <% else %>
+        <p class="review-no-text">No written comment — just a <%= @review.star_rating %>-star rating.</p>
+      <% end %>
+
+      <% if flash[:alert] %>
+        <div class="alert-error"><%= flash[:alert] %></div>
+      <% end %>
+
+      <%= form_with url: update_review_path(token: @review.approval_token), method: :patch do |f| %>
+        <div class="field">
+          <label for="response">Response on behalf of <%= @dealer.dealership_name %></label>
+          <textarea name="response" id="response" rows="7" autofocus><%= params[:response] || @review.draft_response %></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Post Response</button>
+      <% end %>
+    <% end %>
+  </div>
+</div>

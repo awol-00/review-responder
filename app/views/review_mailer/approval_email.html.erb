@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:40px 20px;">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:#1e3a5f;padding:20px 32px;">
+            <p style="margin:0;color:#93c5fd;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;">The Dealer Collective</p>
+            <p style="margin:4px 0 0;color:#ffffff;font-size:18px;font-weight:700;">New review needs your approval</p>
+          </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+          <td style="padding:32px;">
+
+            <!-- Reviewer + stars -->
+            <p style="font-size:18px;font-weight:700;color:#111827;margin:0 0 4px 0;"><%= @review.reviewer_name %></p>
+            <p style="font-size:20px;color:#f59e0b;letter-spacing:3px;margin:0 0 24px 0;"><%= @review.star_display %></p>
+
+            <!-- Review text -->
+            <% if @review.review_text.present? %>
+              <p style="color:#6b7280;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px 0;">Their review</p>
+              <p style="font-size:15px;line-height:1.65;color:#374151;font-style:italic;margin:0 0 28px 0;">"<%= @review.review_text %>"</p>
+            <% else %>
+              <p style="color:#9ca3af;font-size:14px;font-style:italic;margin:0 0 28px 0;">No written comment — just a <%= @review.star_rating %>-star rating.</p>
+            <% end %>
+
+            <!-- Draft -->
+            <p style="color:#6b7280;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px 0;">Your draft response</p>
+            <div style="border:1px solid #e5e7eb;border-radius:6px;padding:16px 20px;background:#f9fafb;margin-bottom:28px;">
+              <p style="font-size:15px;line-height:1.65;color:#1f2937;margin:0;"><%= @review.draft_response %></p>
+            </div>
+
+            <!-- Approve button -->
+            <table cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
+              <tr>
+                <td style="background:#16a34a;border-radius:6px;">
+                  <a href="<%= @approve_url %>" style="display:inline-block;padding:14px 32px;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;">Approve and Post</a>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Edit link -->
+            <p style="margin:0;">
+              <a href="<%= @edit_url %>" style="color:#6b7280;font-size:13px;text-decoration:underline;">Edit before posting</a>
+            </p>
+
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:16px 32px;border-top:1px solid #f3f4f6;background:#fafafa;">
+            <p style="margin:0;color:#9ca3af;font-size:12px;line-height:1.5;">
+              You're receiving this because you set up Google Review Responder for <strong><%= @dealer.dealership_name %></strong>.
+              This is a one-time notification for this review — we won't email you about it again.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

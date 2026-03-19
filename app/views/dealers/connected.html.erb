@@ -1,0 +1,33 @@
+<div class="page">
+  <div class="card">
+    <%= render "brand" %>
+
+    <% if flash[:notice] %>
+      <div class="alert-notice"><%= flash[:notice] %></div>
+    <% end %>
+
+    <div class="connected-badge">
+      <span class="status-dot"></span>
+      Google Business Profile connected
+    </div>
+
+    <div class="info-block">
+      <div class="info-row">
+        <span class="info-label">Dealership</span>
+        <span class="info-value"><%= @dealer.dealership_name %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Approval emails</span>
+        <span class="info-value"><%= @dealer.email %></span>
+      </div>
+    </div>
+
+    <p class="body-text">
+      You're all set. When a new Google review comes in, you'll receive an
+      email with an AI-drafted response to approve or edit before it goes live.
+    </p>
+
+    <%= link_to "Disconnect and reset", root_path, class: "btn-ghost",
+        data: { turbo_method: :delete } %>
+  </div>
+</div>

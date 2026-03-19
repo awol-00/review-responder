@@ -1,0 +1,18 @@
+<div class="page">
+  <div class="card center">
+    <div class="check-icon">✓</div>
+
+    <% if @already %>
+      <h1>Already posted</h1>
+      <p class="body-text">This response was already posted to Google.</p>
+    <% else %>
+      <h1>Response posted</h1>
+      <p class="body-text">
+        Your response has been posted to Google. The reviewer will see it
+        within a few minutes.
+      </p>
+    <% end %>
+
+    <p class="fine-print">You can close this window.</p>
+  </div>
+</div>
