@@ -79,7 +79,7 @@ GEM
       cgi
       connection_pool
     base64 (0.3.0)
-    bigdecimal (4.0.1)
+    bigdecimal (4.1.0)
     bindex (0.8.1)
     bootsnap (1.23.0)
       msgpack (~> 1.2)
@@ -226,7 +226,7 @@ GEM
       tsort
     reline (0.6.3)
       io-console (~> 0.5)
-    resend (1.0.1)
+    resend (1.1.0)
       httparty (>= 0.21.0)
     securerandom (0.4.1)
     solid_cache (1.0.10)
